@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171914">
+<meta name="description" content="LAVANTA Restaurant dijital menüsü. Lezzetin zarif hali.">
+<title>LAVANTA Restaurant | Dijital Menü</title>
+<style>
+:root{--bg:#111310;--panel:#20231d;--gold:#d6b477;--muted:#b8b5a9;--line:#454536}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,sans-serif}
+header{text-align:center;padding:48px 20px 35px;background:radial-gradient(ellipse at 50% 0%,#51472e,#24251d 48%,#111310 100%)}
+.brand{font:42px Georgia,serif;letter-spacing:8px;color:#e3c58e}.sub{font-size:10px;letter-spacing:5px;color:#c9c0aa;margin-top:8px}
+.line{height:1px;width:50px;background:#bd9b60;margin:20px auto}.tagline{font:23px Georgia,serif}
+main{max-width:1000px;margin:auto;padding:22px 18px 50px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px}
+input{width:100%;padding:14px 15px;background:#20231e;border:1px solid var(--line);border-radius:9px;color:white;font-size:15px;margin-top:14px;outline:none}
+.categories{display:flex;gap:9px;overflow-x:auto;padding:17px 0;scrollbar-width:thin}
+.category{border:1px solid #514a38;color:#d8cbb1;background:transparent;border-radius:24px;padding:10px 16px;white-space:nowrap;cursor:pointer}
+.category.active{background:#c5a46c;color:#171611;border-color:#c5a46c}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:8px 0 15px}.heading h2{font:25px Georgia,serif;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.dish{background:#1d201b;border:1px solid #33362d;border-radius:13px;overflow:hidden}
+.pic{height:145px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(145deg,#44402e,#22251d)}
+.info{padding:14px}.cat{color:var(--gold);font-size:9px;letter-spacing:1.5px;margin-bottom:8px}
+h3{font:19px Georgia,serif;margin:0 0 7px}.desc{font-size:12px;line-height:1.5;color:var(--muted);min-height:36px;margin:0 0 13px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{color:#dfbd80;font-weight:bold}
+.add{width:32px;height:32px;border:0;border-radius:50%;background:#c5a46c;color:#171611;font-size:22px;cursor:pointer}
+.cartbar{position:sticky;bottom:12px;max-width:1000px;margin:20px auto 0;background:#c5a46c;color:#181710;padding:14px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;box-shadow:0 5px 24px #0008}
+.cartbar button,.primary{border:0;border-radius:7px;padding:10px 15px;background:#171914;color:#f5e6c9;font-weight:bold;cursor:pointer}
+.hidden{display:none!important}
+.welcome{text-align:center;margin-top:38px;padding:25px;border:1px solid #514a38;border-radius:13px;background:#20231d}
+.welcome h2{font:24px Georgia,serif}.welcome p,footer{color:var(--muted);font-size:13px}
+footer{text-align:center;padding:28px 15px;background:#20231d}footer .brand{font-size:25px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.open{display:flex}.modalbox{width:100%;max-width:480px;background:#22251f;border:1px solid #766342;border-radius:13px;padding:22px;max-height:85vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{font:24px Georgia,serif;color:var(--gold)}.close{background:none;border:0;color:white;font-size:27px;cursor:pointer}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #454536;font-size:14px}
+.total{display:flex;justify-content:space-between;padding-top:16px;font-weight:bold}.total strong{color:var(--gold)}
+#copyMessage{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.pic{height:120px}.brand{font-size:35px}.info{padding:11px}h3{font-size:17px}.desc{font-size:11px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.pic{height:150px}}
+</style>
+</head>
+<body>
+<header>
+  <div style="font-size:24px;color:#d6b477">✦</div>
+  <div class="brand">LAVANTA</div>
+  <div class="sub">RESTAURANT &amp; KITCHEN</div>
+  <div class="line"></div>
+  <div class="tagline">Lezzetin zarif hali.</div>
+  <p style="color:#c5c0b2;font-size:13px;margin-top:12px">Özenle seçilmiş malzemeler, unutulmaz tatlar.</p>
+  <div style="color:#d6b477;font-size:11px;letter-spacing:1px;margin-top:20px">✦ TAZE ÜRÜNLER　 ✦ ÖZEL TARİFLER</div>
+</header>
+<main>
+  <div class="eyebrow">MENÜMÜZ</div>
+  <input id="search" type="search" placeholder="⌕  Yemek veya kategori ara..." aria-label="Menüde ara">
+  <nav class="categories" id="categories" aria-label="Menü kategorileri">
+    <button class="category active" data-cat="Tümü">Tümü</button>
+    <button class="category" data-cat="Başlangıçlar">Başlangıçlar</button>
+    <button class="category" data-cat="Ana Yemekler">Ana Yemekler</button>
+    <button class="category" data-cat="Pizzalar">Pizzalar</button>
+    <button class="category" data-cat="Tatlılar">Tatlılar</button>
+    <button class="category" data-cat="İçecekler">İçecekler</button>
+  </nav>
+  <div class="heading"><h2>Lezzet Seçkisi</h2><span id="count" style="font-size:12px;color:#aaa99e"></span></div>
+  <section class="grid" id="grid"></section>
+  <p id="empty" class="hidden" style="text-align:center;color:#aaa99e;padding:35px">Aradığınız ürün bulunamadı.</p>
+  <section class="welcome">
+    <div style="color:#d6b477;font-size:23px">✦</div>
+    <h2>Günün en güzel anı, güzel bir yemektir.</h2>
+    <p>LAVANTA Restaurant'a hoş geldiniz.</p>
+  </section>
+</main>
+<div id="cartbar" class="cartbar hidden"><span id="cartlabel">Sepetim (0)</span><button id="viewcart">Siparişi Gör →</button></div>
+<footer>
+  <div class="brand">LAVANTA</div>
+  <p>RESTAURANT &amp; KITCHEN</p><div class="line"></div>
+  <p>📍 Giresun · Türkiye</p><p>Her gün 10:00 – 23:00</p>
+  <p style="margin-top:22px">© 2026 LAVANTA Restaurant</p>
+  <p style="font-size:11px">Demo tasarım · Ürünler ve fiyatlar temsili</p>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="carttitle">
+  <div class="modalbox">
+    <div class="modalhead"><h2 id="carttitle">Sipariş Özeti</h2><button class="close" id="close" aria-label="Kapat">×</button></div>
+    <div id="cartitems"></div>
+    <div class="total"><span>Toplam</span><strong id="total"></strong></div>
+    <button class="primary" id="copy" style="width:100%;margin-top:20px">Sipariş özetini kopyala</button>
+    <p id="copyMessage"></p>
+  </div>
+</div>
+<script>
+const dishes=[
+{name:'Çıtır Mantı',cat:'Başlangıçlar',price:220,emoji:'🥟',desc:'Yoğurt ve özel sos eşliğinde çıtır mantı.'},
+{name:'Günün Çorbası',cat:'Başlangıçlar',price:120,emoji:'🍲',desc:'Mevsimin taze malzemeleriyle hazırlanır.'},
+{name:'Akdeniz Salata',cat:'Başlangıçlar',price:190,emoji:'🥗',desc:'Taze yeşillikler, peynir ve zeytinyağı.'},
+{name:'Izgara Köfte',cat:'Ana Yemekler',price:390,emoji:'🍖',desc:'Özel baharatlı köfte, pilav ve garnitür.'},
+{name:'Dana Antrikot',cat:'Ana Yemekler',price:590,emoji:'🥩',desc:'Izgarada pişirilmiş, özel tereyağı ile.'},
+{name:'Tavuk Şinitzel',cat:'Ana Yemekler',price:340,emoji:'🍗',desc:'Çıtır kaplama, patates ve mevsim salatası.'},
+{name:'Margherita',cat:'Pizzalar',price:290,emoji:'🍕',desc:'Domates sosu, mozzarella ve fesleğen.'},
+{name:'Karışık Pizza',cat:'Pizzalar',price:360,emoji:'🍕',desc:'Sucuk, mantar, biber ve mozzarella.'},
+{name:'San Sebastian',cat:'Tatlılar',price:210,emoji:'🍰',desc:'Kremamsı dokusu ve özel sunumuyla.'},
+{name:'Çikolatalı Sufle',cat:'Tatlılar',price:190,emoji:'🍫',desc:'Sıcak çikolata lezzeti.'},
+{name:'Limonlu Cheesecake',cat:'Tatlılar',price:180,emoji:'🍋',desc:'Hafif limon aromalı cheesecake.'},
+{name:'Türk Kahvesi',cat:'İçecekler',price:90,emoji:'☕',desc:'Geleneksel usulde, taze öğütülmüş.'},
+{name:'Ev Yapımı Limonata',cat:'İçecekler',price:110,emoji:'🍹',desc:'Taze limon ve nane ile.'},
+{name:'Soğuk Çay',cat:'İçecekler',price:80,emoji:'🧋',desc:'Serinletici şeftali aromalı içecek.'}
+];
+let category='Tümü',cart={};
+const money=n=>n.toLocaleString('tr-TR')+' ₺';
+const $=id=>document.getElementById(id);
+function render(){
+ const q=$('search').value.toLocaleLowerCase('tr');
+ const list=dishes.filter(d=>(category==='Tümü'||d.cat===category)&&(d.name+' '+d.cat+' '+d.desc).toLocaleLowerCase('tr').includes(q));
+ $('count').textContent=list.length+' ürün';
+ $('grid').innerHTML=list.map(d=>`<article class="dish"><div class="pic">${d.emoji}</div><div class="info"><div class="cat">${d.cat.toLocaleUpperCase('tr')}</div><h3>${d.name}</h3><p class="desc">${d.desc}</p><div class="bottom"><span class="price">${money(d.price)}</span><button class="add" data-add="${d.name}" aria-label="${d.name} ekle">+</button></div></div></article>`).join('');
+ $('empty').classList.toggle('hidden',list.length>0);
+ document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;updateCart()}));
+}
+function updateCart(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('cartbar').classList.toggle('hidden',n===0);$('cartlabel').textContent=`Sepetim (${n})`}
+document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;document.querySelectorAll('.category').forEach(x=>x.classList.toggle('active',x===b));render()}));
+$('search').addEventListener('input',render);
+$('viewcart').addEventListener('click',()=>{
+ $('cartitems').innerHTML=dishes.filter(d=>cart[d.name]).map(d=>`<div class="cartrow"><span>${d.name} × ${cart[d.name]}</span><strong style="color:#dfbd80">${money(d.price*cart[d.name])}</strong></div>`).join('');
+ $('total').textContent=money(dishes.reduce((s,d)=>s+(cart[d.name]||0)*d.price,0));$('modal').classList.add('open');
+});
+$('close').addEventListener('click',()=>$('modal').classList.remove('open'));
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});
+$('copy').addEventListener('click',async()=>{
+ const lines=dishes.filter(d=>cart[d.name]).map(d=>`${d.name} x ${cart[d.name]} = ${money(d.price*cart[d.name])}`);
+ const total=dishes.reduce((s,d)=>s+(cart[d.name]||0)*d.price,0);
+ const message='LAVANTA RESTAURANT SİPARİŞİ\n'+lines.join('\n')+'\nToplam: '+money(total);
+ try{await navigator.clipboard.writeText(message);$('copyMessage').textContent='Sipariş özeti kopyalandı. Restoranla paylaşabilirsiniz.'}
+ catch(e){$('copyMessage').textContent=message}
+});
+render();
+</script>
+</body>
+</html>
